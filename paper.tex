@@ -1,0 +1,126 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}\raggedbottom
+\setlength{\emergencystretch}{2em}
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\EE}{\mathbb E}\newcommand{\Var}{\operatorname{Var}}
+\hypersetup{pdftitle={The sharp angular Lipschitz constant for entropy with classical conditioning},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries The sharp angular Lipschitz constant for entropy with classical conditioning\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+6 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+We determine the optimal linear continuity bound in Bures angle for the entropy of a $d$-dimensional quantum system conditioned on a classical register of arbitrary size. The squared Lipschitz constant divided by four is a one-variable strongly convex minimum. Its objective is the maximum of at most two explicit expressions. Commuting states with at most two conditioning labels realize the optimal infinitesimal slope. For all sufficiently large $d$, two labels give a strictly larger slope than one. This answers the sharp-slope question for the quantum-classical estimate of Liu, Kanitschar, Arqand and Tan.
+
+\section{The best linear estimate}
+A classical label $b$ has probability $w_b$ and specifies a state $\rho_b$ on a quantum system $A$ of dimension $d\ge2$. Write
+\[
+ \rho_{AB}=\sum_b w_b\rho_b\otimes |b\rangle\langle b|,\qquad
+ H(A|B)_\rho=\sum_b w_b S(\rho_b),\quad S(\tau)=-\operatorname{tr}\tau\log\tau .
+\]
+All logarithms are natural. Both states use the same classical basis. Their Bures angle is $\theta(\rho,\sigma)=\arccos\|\sqrt\rho\sqrt\sigma\|_1$. What is the smallest $L_d$ for which
+\[
+                |H(A|B)_\rho-H(A|B)_\sigma|\leq L_d\,\theta(\rho,\sigma)
+                \tag{1}
+\]
+for every such pair? Liu, Kanitschar, Arqand and Tan \cite[Eq.~(9), Sec.~II.B]{lkat} proved a bound independent of the size of $B$ and examined its tightness at small angles. Tan and Tan \cite[Thm.~1]{tt} subsequently obtained an angular continuity bound even for fully quantum conditioning. Berta et al. \cite{berta} give a sharp modulus for trace distance. We determine the optimal coefficient of the linear angular bound (1). It is already approached by diagonal states.
+
+Let $l=\log d$ and write $U(c)=(l-c)^2$. For $0\le c\le l$ put $k=(d-1)e^{-2(c+1)}$. If $k>1/4$, set $M_d(c)=U(c)$. If $k\le1/4$, define
+\begin{align*}
+ r&=\frac{2k}{1+\sqrt{1-4k}},&
+ z_1&=-\log(1-r),& z_2&=\log((d-1)/r),\\
+ J_r(c)&=(1-r)(z_1-c)^2+r(z_2-c)^2,&
+ M_d(c)&=\max\{U(c),J_r(c)\}.
+\end{align*}
+
+\begin{theorem}\label{main}
+The sharp constant in (1), for finite or countable classical conditioning, is
+\[
+                    L_d=2\sqrt{\min_{0\le c\le\log d}M_d(c)}.    \tag{2}
+\]
+The minimizer $c_*$ is unique. An extremizing infinitesimal perturbation uses at most two classical labels. At its base point the conditional spectra may be chosen from the uniform law and
+\[
+                (1-r,\ r/(d-1),\ldots,r/(d-1))
+\]
+at the value of $r$ above for $c_*$. For all sufficiently large $d$, conditioning on two labels strictly increases the optimal slope over a single label.
+\end{theorem}
+
+\section{Reduction to a variance}
+Let $\sigma$ have flag weights $v_b$. The root fidelity is the sum of the block root fidelities, with weights $\sqrt{w_bv_b}$. If $p_{i|b},q_{i|b}$ are the two lists of block eigenvalues in decreasing order, the singular-value trace inequality gives
+\[
+    \|\sqrt{\rho_b}\sqrt{\sigma_b}\|_1
+                   \leq\sum_i\sqrt{p_{i|b}q_{i|b}} .
+\]
+Indeed use the trace-norm variational formula and the trace inequality for two matrices with prescribed singular values. Aligning the two eigenbases therefore preserves both entropies and weakly decreases the angle. Any upper bound for classical joint laws suffices, and diagonal states realize the classical lower bounds.
+
+Put $x_{ib}=\sqrt{w_bp_{i|b}}$. Then $x$ is on the positive part of the Euclidean unit sphere, and the angle is the ordinary spherical distance. At an interior point, define the random variable $Z=-\log p_{i|b}$ under the joint law $x_{ib}^2$. The ambient partial derivative of $H(A|B)$ is $2x_{ib} Z_{ib}$, since the derivative of the flag marginal cancels the constant in the derivative of the joint entropy. Subtracting the radial component yields
+\[
+                    \|\nabla_{\rm sphere}H(A|B)\|^2=4\Var(Z).     \tag{3}
+\]
+Positive endpoints are joined by their shorter great-circle arc within the positive orthant: its unit-vector parametrization uses nonnegative coefficients of the two endpoints. Integrating (3) bounds their difference. Conversely, the unit tangent in the gradient direction attains its norm as a directional derivative; for an interior point a short arc stays positive. Boundary points follow by continuity. Taking the supremum over finite flags shows that $L_d^2/4$ is exactly the maximal variance of a mixture of conditional surprisal laws.
+
+Countably many flags give the same value. Keep finitely many labels and collapse the rest to one flag carrying a fixed pure state. The entropy error is at most the discarded weight times $\log d$. The discarded contribution to root fidelity and its replacement both lie between zero and the geometric mean of the two discarded weights. Thus both entropies and the angle converge.
+
+\section{A scalar minimization and its extremizers}
+For a spectrum $p$ on $d$ letters set
+\[
+ m(p)=\sum_i p_i\log(1/p_i),\qquad
+ F_p(c)=\sum_i p_i(\log(1/p_i)-c)^2 .
+\]
+Zero coordinates contribute zero. Let $M(c)=\max_p F_p(c)$; the simplex is compact and the objective continuous. For any mixture and any $c$, its variance is at most its second moment about $c$, hence at most $M(c)$.
+
+The converse identifies a realizing mixture. Each $F_p(c)$ is a quadratic with leading coefficient one and slope $2(c-m(p))$. Therefore $M(c)-c^2$ is convex, and $M$ has a unique minimizer. All means lie in $[0,\log d]$, so the global minimizer $c_*$ lies there. At $c_*$ the slopes of the maximizing quadratics bracket zero. To verify this, take maximizers along a sequence of positive increments tending to zero. Compactness gives an active limiting spectrum, and the right derivative is the largest active slope by the two one-sided difference bounds. Negative increments give the smallest active slope. At a minimum the two derivatives bracket zero. Choose at most two active spectra and mix their means to obtain $c_*$. Their mixture has variance exactly $M(c_*)$. This proves the reduction and explains the two-label assertion once the active spectra are known.
+
+To compute $M$, write $g(x)=x(-\log x-c)^2$, with $g(0)=0$. Its right derivative at zero is $+\infty$. Any maximizer of $\sum_i g(p_i)$ therefore has all entries positive: transferring a small amount from a positive entry to an empty one increases the objective. At a stationary point, putting $z=-\log p_i$ gives
+\[
+                  g'(p_i)=(z-c-1)^2-1,\qquad
+                  g''(p_i)=2(1+c-z)/p_i .
+\]
+There are at most two probability values. In the two-value case, the larger probability has $g''>0$ and can occur only once; varying two equal large entries in opposite directions would strictly increase the objective. Thus a maximizer is uniform or has the spectrum in Theorem~\ref{main}, with $0<r<(d-1)/d$.
+
+Along that family,
+\[
+ \frac{\mathrm d}{\mathrm dr}J_r(c)
+  =(z_2-z_1)\left(\log\frac{d-1}{r(1-r)}-2(c+1)\right).
+\]
+The first factor is positive before the uniform endpoint. If the second factor changes sign from positive to negative, it does so only at the smaller root of $r(1-r)=k$. Any larger root is a local minimum. With a double root the derivative keeps its sign, so including the root as a candidate is harmless. This proves precisely the formula for $M_d$ and hence (2). An active mixture has positive conditional probabilities. Omitting any label of weight zero, it is an interior law, so its gradient direction realizes the sharp limiting slope in (1).
+
+\section{Why a second flag can matter}
+With a single label the largest variance is the Reeb--Wolf quantity \cite[Thm.~8]{rw},
+\begin{align*}
+ N(d)&=r_d(1-r_d)\!\left(\log\frac{(d-1)(1-r_d)}{r_d}\right)^2,\\
+ (1-2r_d)\log\frac{(d-1)(1-r_d)}{r_d}&=2,\qquad 0<r_d<1/2 .
+\end{align*}
+Write $p^*$ for its extremizing spectrum, of the one-large-entry form, and $m_*=m(p^*)$. If $(\log d-m_*)^2>N(d)$, then $\min M_d>N(d)$. Indeed, $F_{p^*}(c)=N(d)+(c-m_*)^2$ excludes every other center, and the uniform spectrum excludes $m_*$. The compactness of the interval gives strict separation.
+
+For $L=\log(d-1)\to\infty$, the stationary equation first gives $r_d=1/2+O(1/L)$ and then $r_d=1/2-1/L+O(L^{-3})$. Substitution yields
+\[
+ m_*=\tfrac12 L+\log2-1+O(L^{-2}),\qquad
+ \sqrt{N(d)}=\tfrac12 L+O(L^{-1}).
+\]
+Thus $\log d-m_*-\sqrt{N(d)}\to1-\log 2>0$. The two-label advantage is strict for all sufficiently large dimensions. For scale, the following rounded values use natural logarithms and (2).
+\begin{center}
+\begin{tabular}{rrr}\toprule
+$d$ & One-label slope $2\sqrt{N(d)}$ & Optimal slope $L_d$\\\midrule
+2&1.325487&1.325487\\
+16&3.297711&3.297711\\
+64&4.573808&4.574790\\
+256&5.878323&5.895499\\
+\bottomrule\end{tabular}
+\end{center}
+Equation (2) determines a Lipschitz constant, equivalently a sharp limiting slope. The optimal nonlinear modulus at each fixed nonzero angle and the exact constant for a general quantum conditioning register are further questions.
+
+\paragraph{Contributions.} Zirun Nie proposed pursuing related open questions with reusable methods. Astra derived the sharp scalar formula, identified the two-label extremizers and assisted in writing the paper.
+\begin{thebibliography}{9}
+\bibitem{lkat} M. L. Liu, F. Kanitschar, A. Arqand and E. Y.-Z. Tan, Lipschitz continuity of quantum-classical conditional entropies with respect to angular distance and related properties, \emph{Phys. Rev. A} 107 (2023), 022426. \href{https://arxiv.org/abs/2210.04874v2}{arXiv:2210.04874v2}.
+\bibitem{rw} D. Reeb and M. M. Wolf, Tight bound on relative entropy by entropy difference, \emph{IEEE Trans. Inf. Theory} 61 (2015), 1458--1473. \href{https://arxiv.org/abs/1304.0036}{arXiv:1304.0036}.
+\bibitem{tt} M. S. Tan and E. Y.-Z. Tan, Fully quantum fidelity-based entropic continuity bounds, Thm.~1. \href{https://arxiv.org/abs/2610.25299v1}{arXiv:2610.25299v1}.
+\bibitem{berta} M. Berta, P. Costa Rico, G. Kossmann, L. Lami and J. A. Zeiss, Sharp continuity of quantum conditional entropy, Thm.~1.1. \href{https://arxiv.org/abs/2607.24687}{arXiv:2607.24687}.
+\end{thebibliography}
+\end{document}
